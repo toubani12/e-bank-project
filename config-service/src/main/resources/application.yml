@@ -1,0 +1,21 @@
+server:
+  port: 9088
+
+spring:
+  application:
+    name: config-service
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          # lancement depuis la racine du projet ou depuis le module
+          search-locations: ${CONFIG_REPO_LOCATION:file:./config-repo/,file:../config-repo/}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:9061/eureka}
+  instance:
+    prefer-ip-address: true
