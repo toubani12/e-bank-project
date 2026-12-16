@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: ${NOTIFICATION_DB_URL:jdbc:postgresql://localhost:5434/notification_db}
+    username: ${DB_USER:ebank}
+    password: ${DB_PASSWORD:ebank}
+  kafka:
+    consumer:
+      group-id: notification-service
+      # premier demarrage : lire le topic depuis le debut
+      auto-offset-reset: earliest
