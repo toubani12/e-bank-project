@@ -1,0 +1,14 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="E-Bank (tous les services)" type="CompoundRunConfigurationType">
+    <toRun name="discovery-service" type="Application" />
+    <toRun name="config-service" type="Application" />
+    <toRun name="gateway-service" type="Application" />
+    <toRun name="customer-service" type="Application" />
+    <toRun name="account-service" type="Application" />
+    <toRun name="credit-service" type="Application" />
+    <toRun name="notification-service" type="Application" />
+    <toRun name="audit-service" type="Application" />
+    <toRun name="telegram-bot-service" type="Application" />
+    <method v="2" />
+  </configuration>
+</component>
