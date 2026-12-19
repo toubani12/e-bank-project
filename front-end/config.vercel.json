@@ -1,0 +1,5 @@
+{
+  "keycloakUrl": "https://ebank.wittyhill-99bde9f8.belgiumcentral.azurecontainerapps.io",
+  "realm": "ebank-realm",
+  "clientId": "ebank-front"
+}
