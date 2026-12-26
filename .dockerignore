@@ -1,0 +1,8 @@
+.git
+.env
+.idea
+.run-local
+**/target
+front-end
+docs
+doc

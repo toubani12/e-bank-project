@@ -1,0 +1,87 @@
+name: deploy
+
+# main : publie les images sur GHCR, puis met a jour l'application Azure. Vercel deploie le front de son cote.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["front-end/**", "doc/**", "**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azure-ebank
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - name: Build (lance les tests)
+        run: |
+          for target in backend keycloak postgres; do
+            image="ghcr.io/${GITHUB_REPOSITORY,,}/$target"
+            docker build -f deploy/azure/Dockerfile --target $target \
+              --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+              -t "$image:$GITHUB_SHA" -t "$image:latest" .
+          done
+      - name: Push
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for target in backend keycloak postgres; do
+            image="ghcr.io/${GITHUB_REPOSITORY,,}/$target"
+            docker push --all-tags "$image" || { sleep 20; docker push --all-tags "$image"; }
+          done
+
+  azure:
+    needs: images
+    if: vars.AZURE_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      id-token: write   # connexion Azure temporaire, aucun mot de passe enregistre
+    env:
+      RG: badhacker
+      APP: ebank
+      API: api-version=2024-03-01
+    steps:
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Changer les images (secrets et reglages conserves)
+        run: |
+          url="https://management.azure.com$(az containerapp show -g "$RG" -n "$APP" --query id -o tsv)?$API"
+          az rest --method get --url "$url" > app.json   # meme version d'API en lecture et en ecriture
+          jq --arg img "ghcr.io/${GITHUB_REPOSITORY,,}" --arg sha "$GITHUB_SHA" --arg rev "r$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT" '
+            {properties: {template: (.properties.template
+              | .revisionSuffix = $rev
+              | .containers |= map(if .name == "kafka" then . else .image = "\($img)/\(.name):\($sha)" end))}}' app.json > patch.json
+          az rest --method patch --url "$url" --body @patch.json -o none
+      - name: Attendre l'application
+        run: |
+          state() { az containerapp show -g "$RG" -n "$APP" --query "properties.$1" -o tsv; }
+          if [ "$(state runningStatus)" = Stopped ]; then
+            echo "Application arretee : la nouvelle version servira au prochain demarrage."; exit
+          fi
+          rev="$APP--r$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT"
+          url="https://$(jq -r .properties.configuration.ingress.fqdn app.json)"
+          for _ in $(seq 60); do
+            if [ "$(state latestReadyRevisionName)" = "$rev" ]; then
+              api=$(curl -s -m 20 -o /dev/null -w '%{http_code}' "$url/credit-requests/mine" || true)
+              realm=$(curl -s -m 20 -o /dev/null -w '%{http_code}' "$url/realms/ebank-realm" || true)
+              # 401 : la gateway et credit-service repondent et exigent un jeton
+              if [ "$api" = 401 ] && [ "$realm" = 200 ]; then echo "Pret : $url"; exit; fi
+            fi
+            sleep 10
+          done
+          echo "::error::La revision $rev n'est pas prete"; exit 1
