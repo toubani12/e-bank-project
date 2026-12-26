@@ -1,0 +1,11 @@
+:root {
+  --pf-v5-global--primary-color--100: #3a36c9;
+  --pf-v5-global--primary-color--200: #2a2796;
+  --pf-v5-global--link--Color: #3a36c9;
+  --pf-v5-global--active-color--100: #3a36c9;
+}
+.login-pf body, body#keycloak-bg { background: #3a36c9 !important; }
+#kc-header-wrapper { color: #fff; font-size: 34px; font-weight: 700; letter-spacing: -.01em; text-transform: none; }
+.pf-v5-c-login__main { border: 0 !important; border-radius: 12px; box-shadow: none; overflow: hidden; }
+.pf-v5-c-login__main-header { border-top: 0 !important; }
+.pf-v5-c-button.pf-m-primary { border-radius: 8px; padding-block: 11px; }
