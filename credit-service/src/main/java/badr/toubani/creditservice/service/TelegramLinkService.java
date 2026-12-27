@@ -42,10 +42,15 @@ public class TelegramLinkService {
                 .filter(c -> c.getExpiresAt().isAfter(Instant.now()))
                 .orElseThrow(TelegramLinkService::invalidCode);
         if (codes.consume(found.getCode()) == 0) throw invalidCode();
-        links.deleteByClientId(found.getClientId());
-        links.save(new TelegramLink(telegramUserId, found.getClientId(), found.getClientUsername(),
-                found.getClientName(), Instant.now()));
-        return new Client(found.getClientId(), found.getClientUsername(), found.getClientName());
+        Client client = new Client(found.getClientId(), found.getClientUsername(), found.getClientName());
+        link(telegramUserId, client);
+        return client;
+    }
+
+    /** Association d'un client deja identifie : un compte Telegram par client, le dernier remplace le precedent. */
+    public void link(long telegramUserId, Client client) {
+        links.deleteByClientId(client.id());
+        links.save(new TelegramLink(telegramUserId, client.id(), client.username(), client.name(), Instant.now()));
     }
 
     public void unlink(String clientId) {

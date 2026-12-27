@@ -124,6 +124,20 @@ class CreditRequestServiceTest {
         assertThatThrownBy(() -> linkService.clientOf(43L)).hasMessageContaining("pas associé");
     }
 
+    @Test
+    void signupLinkCanBeRepeatedAndMovesToTheNewTelegramAccount() {
+        linkService.link(42L, BADR);
+        em.clear();
+        linkService.link(42L, BADR);
+        assertThat(linkService.clientOf(42L)).isEqualTo(BADR);
+        em.flush();
+        em.clear();
+        linkService.link(44L, BADR);
+        em.flush();
+        assertThat(links.count()).isEqualTo(1);
+        assertThat(linkService.clientOf(44L)).isEqualTo(BADR);
+    }
+
     private badr.toubani.creditservice.entities.CreditRequest submit(Client c, String amount, int months, String id) {
         return service.submit(c, Channel.ANGULAR, new BigDecimal(amount), months, id);
     }
