@@ -1,0 +1,36 @@
+name: images
+
+# Teste le backend, puis publie les trois images utilisees par deploy/azure/deploy.sh
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["front-end/**", "docs/**", "**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build (lance les tests)
+        run: |
+          for target in backend keycloak postgres; do
+            docker build -f deploy/azure/Dockerfile --target $target \
+              --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+              -t "ghcr.io/${GITHUB_REPOSITORY,,}/$target:$GITHUB_SHA" -t "ghcr.io/${GITHUB_REPOSITORY,,}/$target:latest" .
+          done
+      - name: Push
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for target in backend keycloak postgres; do
+            docker push --all-tags "ghcr.io/${GITHUB_REPOSITORY,,}/$target"
+          done
