@@ -63,6 +63,8 @@ Arrêt : `./scripts/stop.sh`. Remise à zéro des données : `docker compose dow
 
 ## Déploiement en ligne
 
+Application : https://ebank-toubani.vercel.app (backend allumé pour les démonstrations). Chatbot : [@EBank_SDIA_2026_bot](https://t.me/EBank_SDIA_2026_bot).
+
 Le front est sur Vercel, le backend dans l'environnement Azure Container Apps déjà utilisé par badhacker.
 
 | Élément | Où |

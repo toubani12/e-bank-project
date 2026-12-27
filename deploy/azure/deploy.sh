@@ -48,7 +48,7 @@ properties:
   managedEnvironmentId: $ENV_ID
   configuration:
     activeRevisionsMode: Single
-    ingress: {external: true, targetPort: 9080, transport: auto}
+    ingress: {external: true, targetPort: 9080, transport: auto, allowInsecure: false}
     secrets:
       - {name: telegram-token, value: "${TELEGRAM_BOT_TOKEN:-none}"}
       - {name: kc-admin, value: "$KC_ADMIN_PASSWORD"}
@@ -116,7 +116,7 @@ if az containerapp show -g "$RG" -n "$APP" -o none 2>/dev/null; then
   az containerapp update -g "$RG" -n "$APP" --yaml "$spec" -o none
   power start 2>/dev/null || true
 else
-  az containerapp create -g "$RG" -n "$APP" --environment "$ENV_ID" --yaml "$spec" -o none
+  az containerapp create -g "$RG" -n "$APP" --yaml "$spec" -o none
 fi
 
 echo "Demarrage de $URL (3 a 5 minutes)..."
