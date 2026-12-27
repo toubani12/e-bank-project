@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" width="1400" height="800" font-family="Inter,Helvetica,Arial,sans-serif"><style>.b{font-size:15px;font-weight:600;text-anchor:middle;fill:#14233b}.s{font-size:12.5px;text-anchor:middle;fill:#5c6b80}.l{font-size:13px}</style><defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c6b80"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fed"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c25a00"/></marker>
+<marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#11704b"/></marker>
+</defs><rect width="1400" height="800" fill="#fff"/>
+<rect x="30" y="120" width="130" height="56" rx="8" fill="#f5f7fb" stroke="#8a99b0" stroke-width="1.5"/><text x="95.0" y="153.0" class="b">Conseiller</text>
+<rect x="30" y="300" width="130" height="56" rx="8" fill="#f5f7fb" stroke="#8a99b0" stroke-width="1.5"/><text x="95.0" y="333.0" class="b">Client</text>
+<rect x="260" y="120" width="190" height="64" rx="8" fill="#eef3ff" stroke="#2f6fed" stroke-width="1.5"/><text x="355.0" y="148.0" class="b">Front Angular</text><text x="355.0" y="168.0" class="s">:4200</text>
+<rect x="600" y="120" width="190" height="64" rx="8" fill="#fff" stroke="#8a99b0" stroke-width="1.5"/><text x="695.0" y="148.0" class="b">gateway-service</text><text x="695.0" y="168.0" class="s">:9080</text>
+<rect x="260" y="480" width="190" height="64" rx="8" fill="#fff4ea" stroke="#c25a00" stroke-width="1.5"/><text x="355.0" y="508.0" class="b">Telegram</text><text x="355.0" y="528.0" class="s">API Bot</text>
+<rect x="600" y="480" width="190" height="64" rx="8" fill="#fff4ea" stroke="#c25a00" stroke-width="1.5"/><text x="695.0" y="508.0" class="b">telegram-bot-service</text><text x="695.0" y="528.0" class="s">:9086, client MCP</text>
+<rect x="600" y="300" width="190" height="64" rx="8" fill="#f1ebff" stroke="#6a3fd1" stroke-width="1.5"/><text x="695.0" y="328.0" class="b">Keycloak</text><text x="695.0" y="348.0" class="s">:8190, realm ebank-realm</text>
+<rect x="960" y="30" width="190" height="54" rx="8" fill="#fff" stroke="#8a99b0" stroke-width="1.5"/><text x="1055.0" y="53.0" class="b">customer-service</text><text x="1055.0" y="73.0" class="s">:9081, H2</text>
+<rect x="960" y="120" width="190" height="54" rx="8" fill="#fff" stroke="#8a99b0" stroke-width="1.5"/><text x="1055.0" y="143.0" class="b">account-service</text><text x="1055.0" y="163.0" class="s">:9082, H2</text>
+<rect x="960" y="300" width="190" height="74" rx="8" fill="#eef3ff" stroke="#2f6fed" stroke-width="1.5"/><text x="1055.0" y="333.0" class="b">credit-service</text><text x="1055.0" y="353.0" class="s">:9083, REST + serveur MCP</text>
+<rect x="1240" y="310" width="130" height="54" rx="8" fill="#f5f7fb" stroke="#8a99b0" stroke-width="1.5"/><text x="1305.0" y="333.0" class="b">credit_db</text><text x="1305.0" y="353.0" class="s">PostgreSQL</text>
+<rect x="960" y="480" width="190" height="64" rx="8" fill="#e7f7ef" stroke="#11704b" stroke-width="1.5"/><text x="1055.0" y="508.0" class="b">Kafka : credit-events</text><text x="1055.0" y="528.0" class="s">clé = référence</text>
+<rect x="780" y="640" width="210" height="64" rx="8" fill="#fff" stroke="#8a99b0" stroke-width="1.5"/><text x="885.0" y="668.0" class="b">notification-service</text><text x="885.0" y="688.0" class="s">:9084, notification_db</text>
+<rect x="1120" y="640" width="210" height="64" rx="8" fill="#fff" stroke="#8a99b0" stroke-width="1.5"/><text x="1225.0" y="668.0" class="b">audit-service</text><text x="1225.0" y="688.0" class="s">:9085, audit_db</text>
+<polyline points="160,148 257,148" fill="none" stroke="#5c6b80" stroke-width="1.6"  marker-end="url(#g)"/>
+<polyline points="95,300 95,235 300,235 300,187" fill="none" stroke="#2f6fed" stroke-width="2.6"  marker-end="url(#b)"/>
+<polyline points="450,152 597,152" fill="none" stroke="#2f6fed" stroke-width="2.6"  marker-end="url(#b)"/>
+<text x="523" y="142" class="l" fill="#2f6fed" text-anchor="middle">2. REST + JWT</text>
+<polyline points="380,184 380,332 597,332" fill="none" stroke="#6a3fd1" stroke-width="1.6"  marker-end="url(#g)"/>
+<text x="490" y="322" class="l" fill="#6a3fd1" text-anchor="middle">1. OIDC + PKCE</text>
+<polyline points="790,140 870,140 870,57 957,57" fill="none" stroke="#5c6b80" stroke-width="1.6"  marker-end="url(#g)"/>
+<polyline points="790,146 957,146" fill="none" stroke="#5c6b80" stroke-width="1.6"  marker-end="url(#g)"/>
+<polyline points="1055,120 1055,87" fill="none" stroke="#5c6b80" stroke-width="1.6"  marker-end="url(#g)"/>
+<text x="1064" y="108" class="l" fill="#33415a" text-anchor="start">OpenFeign</text>
+<polyline points="720,184 720,240 1055,240 1055,297" fill="none" stroke="#2f6fed" stroke-width="2.6"  marker-end="url(#b)"/>
+<text x="890" y="231" class="l" fill="#2f6fed" text-anchor="middle">3. dépôt Angular, décision</text>
+<polyline points="95,356 95,512 257,512" fill="none" stroke="#c25a00" stroke-width="2.6"  marker-end="url(#o)"/>
+<text x="176" y="502" class="l" fill="#c25a00" text-anchor="middle">/credit, Confirmer</text>
+<polyline points="450,512 597,512" fill="none" stroke="#c25a00" stroke-width="2.6"  marker-end="url(#o)"/>
+<text x="523" y="502" class="l" fill="#c25a00" text-anchor="middle">long polling</text>
+<polyline points="695,480 695,367" fill="none" stroke="#6a3fd1" stroke-width="1.6"  marker-end="url(#g)"/>
+<text x="686" y="428" class="l" fill="#6a3fd1" text-anchor="end">jeton du bot</text>
+<polyline points="760,480 760,420 890,420 890,350 957,350" fill="none" stroke="#c25a00" stroke-width="2.6"  marker-end="url(#o)"/>
+<text x="770" y="440" class="l" fill="#c25a00" text-anchor="start">MCP : submitCreditRequest</text>
+<polyline points="790,322 957,322" fill="none" stroke="#6a3fd1" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<text x="872" y="312" class="l" fill="#6a3fd1" text-anchor="middle">clés JWT (tous les services)</text>
+<polyline points="1150,337 1237,337" fill="none" stroke="#5c6b80" stroke-width="1.6"  marker-end="url(#g)"/>
+<text x="1193" y="327" class="l" fill="#33415a" text-anchor="middle">1. commit</text>
+<polyline points="1055,374 1055,477" fill="none" stroke="#11704b" stroke-width="2.6"  marker-end="url(#k)"/>
+<text x="1066" y="412" class="l" fill="#11704b" text-anchor="start">2. dépôt, puis décision</text>
+<text x="1066" y="430" class="l" fill="#11704b" text-anchor="start">(après le commit)</text>
+<polyline points="1000,544 1000,592 885,592 885,637" fill="none" stroke="#11704b" stroke-width="2.6"  marker-end="url(#k)"/>
+<text x="930" y="582" class="l" fill="#11704b" text-anchor="middle">décisions</text>
+<polyline points="1110,544 1110,592 1225,592 1225,637" fill="none" stroke="#11704b" stroke-width="2.6"  marker-end="url(#k)"/>
+<text x="1172" y="582" class="l" fill="#11704b" text-anchor="middle">tous</text>
+<text x="885" y="724" class="l" fill="#11704b" text-anchor="middle">groupe notification-service</text>
+<text x="1225" y="724" class="l" fill="#11704b" text-anchor="middle">groupe audit-service (extension)</text>
+<line x1="40" y1="640" x2="80" y2="640" stroke="#2f6fed" stroke-width="3"/><text x="92" y="645" class="l" fill="#33415a" text-anchor="start">Parcours Angular</text>
+<line x1="40" y1="664" x2="80" y2="664" stroke="#c25a00" stroke-width="3"/><text x="92" y="669" class="l" fill="#33415a" text-anchor="start">Parcours Telegram via MCP</text>
+<line x1="40" y1="688" x2="80" y2="688" stroke="#11704b" stroke-width="3"/><text x="92" y="693" class="l" fill="#33415a" text-anchor="start">Événements Kafka</text>
+<line x1="40" y1="712" x2="80" y2="712" stroke="#6a3fd1" stroke-width="3"/><text x="92" y="717" class="l" fill="#33415a" text-anchor="start">Keycloak</text>
+<text x="40" y="752" class="l" fill="#33415a" text-anchor="start">La gateway route aussi /notifications et /audit. Tous les services sont</text><text x="40" y="770" class="l" fill="#33415a" text-anchor="start">dans Eureka (:9061). Les services métier et le bot lisent config-service (:9088).</text>
+</svg>

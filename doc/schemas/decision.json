@@ -1,0 +1,14 @@
+{
+  "eventId": "ccf87130-4516-4c47-8d03-f09f02654c53",
+  "type": "CREDIT_REQUEST_DECIDED",
+  "reference": "CR-20261222-A7B3F521",
+  "clientId": "client-demo-1",
+  "clientUsername": "client1",
+  "channel": "ANGULAR",
+  "amount": 80000,
+  "durationMonths": 36,
+  "status": "ACCEPTEE",
+  "reason": "Dossier complet",
+  "decidedBy": "conseiller1",
+  "occurredAt": "2026-12-22T09:34:00Z"
+}

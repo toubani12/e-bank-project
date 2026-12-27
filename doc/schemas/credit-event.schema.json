@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CreditEvent",
+  "type": "object",
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "CREDIT_REQUEST_CREATED",
+        "CREDIT_REQUEST_DECIDED"
+      ]
+    },
+    "reference": {
+      "type": "string",
+      "pattern": "^CR-[0-9]{8}-[0-9A-F]{8}$"
+    },
+    "clientId": {
+      "type": "string"
+    },
+    "clientUsername": {
+      "type": "string"
+    },
+    "channel": {
+      "enum": [
+        "ANGULAR",
+        "TELEGRAM"
+      ]
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 1000,
+      "maximum": 500000,
+      "multipleOf": 0.01
+    },
+    "durationMonths": {
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 84
+    },
+    "status": {
+      "enum": [
+        "EN_ATTENTE",
+        "ACCEPTEE",
+        "REFUSEE"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "decidedBy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "if": {
+    "properties": {
+      "type": {
+        "const": "CREDIT_REQUEST_CREATED"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "status": {
+        "const": "EN_ATTENTE"
+      },
+      "reason": {
+        "type": "null"
+      },
+      "decidedBy": {
+        "type": "null"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "status": {
+        "enum": [
+          "ACCEPTEE",
+          "REFUSEE"
+        ]
+      },
+      "reason": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "decidedBy": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "eventId",
+    "type",
+    "reference",
+    "clientId",
+    "clientUsername",
+    "channel",
+    "amount",
+    "durationMonths",
+    "status",
+    "reason",
+    "decidedBy",
+    "occurredAt"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "eventId": "34389ccd-6036-4aaf-a71d-dc21451eb0af",
+  "type": "CREDIT_REQUEST_CREATED",
+  "reference": "CR-20261222-A7B3F521",
+  "clientId": "client-demo-1",
+  "clientUsername": "client1",
+  "channel": "ANGULAR",
+  "amount": 80000,
+  "durationMonths": 36,
+  "status": "EN_ATTENTE",
+  "reason": null,
+  "decidedBy": null,
+  "occurredAt": "2026-12-22T09:30:00Z"
+}
