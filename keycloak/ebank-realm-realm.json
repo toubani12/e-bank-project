@@ -1,0 +1,127 @@
+{
+  "realm": "ebank-realm",
+  "enabled": true,
+  "sslRequired": "none",
+  "accessTokenLifespan": 900,
+  "roles": {
+    "realm": [
+      {
+        "name": "CLIENT",
+        "description": "Depose et consulte ses propres demandes"
+      },
+      {
+        "name": "CONSEILLER",
+        "description": "Traite les demandes et consulte le tableau de bord"
+      },
+      {
+        "name": "TELEGRAM_BOT",
+        "description": "Compte de service du chatbot : outils MCP uniquement"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "ebank-front",
+      "name": "Front Angular",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "${EBANK_FRONT_URL:http://localhost:4200}/*"
+      ],
+      "webOrigins": [
+        "${EBANK_FRONT_URL:http://localhost:4200}"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${EBANK_FRONT_URL:http://localhost:4200}/*"
+      }
+    },
+    {
+      "clientId": "telegram-bot",
+      "name": "Chatbot Telegram",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${TELEGRAM_BOT_CLIENT_SECRET:telegram-bot-dev-secret}",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true
+    },
+    {
+      "clientId": "ebank-tests",
+      "name": "Scenarios de test (scripts/scenarios.mjs)",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true
+    }
+  ],
+  "users": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "username": "client1",
+      "enabled": true,
+      "firstName": "Hassan",
+      "lastName": "Elhoumi",
+      "email": "client1@ebank.ma",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "1234",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CLIENT"
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "username": "client2",
+      "enabled": true,
+      "firstName": "Mohamed",
+      "lastName": "Elhannaoui",
+      "email": "client2@ebank.ma",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "1234",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CLIENT"
+      ]
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "username": "conseiller1",
+      "enabled": true,
+      "firstName": "Salma",
+      "lastName": "Bennani",
+      "email": "conseiller1@ebank.ma",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "1234",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CONSEILLER"
+      ]
+    },
+    {
+      "username": "service-account-telegram-bot",
+      "enabled": true,
+      "serviceAccountClientId": "telegram-bot",
+      "realmRoles": [
+        "TELEGRAM_BOT"
+      ]
+    }
+  ]
+}

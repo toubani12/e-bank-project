@@ -1,0 +1,10 @@
+target/
+.idea/
+*.iml
+.env
+.run-local/
+node_modules/
+.angular/
+dist/
+.DS_Store
+*.pem
