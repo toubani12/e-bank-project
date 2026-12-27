@@ -13,7 +13,6 @@ RG=${RG:-badhacker}
 ENVIRONMENT=${ENVIRONMENT:-badhacker-std-env}
 APP=${APP:-ebank}
 FRONT_URL=${FRONT_URL:-https://ebank-toubani.vercel.app}
-GITHUB_USER=${GITHUB_USER:-toubani12}
 IMAGES=${IMAGES:-ghcr.io/toubani12/e-bank-project}
 TAG=${TAG:-latest}
 
@@ -33,7 +32,6 @@ case "${1:-deploy}" in
   *) echo "Usage : $0 [start|stop]" >&2; exit 1 ;;
 esac
 
-ask GHCR_TOKEN "Jeton GitHub classic, droit read:packages uniquement"
 ask TELEGRAM_BOT_TOKEN "Jeton du bot Telegram (vide : bot inactif)"
 TELEGRAM_BOT_USERNAME=${TELEGRAM_BOT_USERNAME:-}
 
@@ -51,10 +49,7 @@ properties:
   configuration:
     activeRevisionsMode: Single
     ingress: {external: true, targetPort: 9080, transport: auto}
-    registries:
-      - {server: ghcr.io, username: "$GITHUB_USER", passwordSecretRef: ghcr-token}
     secrets:
-      - {name: ghcr-token, value: "$GHCR_TOKEN"}
       - {name: telegram-token, value: "${TELEGRAM_BOT_TOKEN:-none}"}
       - {name: kc-admin, value: "$KC_ADMIN_PASSWORD"}
       - {name: bot-secret, value: "$BOT_SECRET"}

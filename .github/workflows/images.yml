@@ -32,5 +32,7 @@ jobs:
         run: |
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           for target in backend keycloak postgres; do
-            docker push --all-tags "ghcr.io/${GITHUB_REPOSITORY,,}/$target"
+            image="ghcr.io/${GITHUB_REPOSITORY,,}/$target"
+            # GHCR refuse parfois le tout premier envoi d'un nouveau paquet
+            docker push --all-tags "$image" || { sleep 20; docker push --all-tags "$image"; }
           done
