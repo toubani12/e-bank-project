@@ -1,0 +1,96 @@
+<nav>
+  <button [class.on]="tab() === 'credits'" (click)="show('credits')">Mes crédits</button>
+  <button [class.on]="tab() === 'notifications'" (click)="show('notifications')">Notifications ({{ notifications().length }})</button>
+  <button [class.on]="tab() === 'telegram'" (click)="show('telegram')">Telegram</button>
+</nav>
+
+@if (flash(); as f) { <div class="flash" role="status" [class.err]="!f.ok">{{ f.text }}</div> }
+
+@if (tab() === 'credits') {
+  <section class="kpis">
+    @for (a of accounts(); track a.accountId) {
+      <div class="kpi">
+        <span>{{ a.type === 'CURRENT_ACCOUNT' ? 'Compte courant' : 'Compte épargne' }}</span>
+        <b>{{ a.balance | number: '1.2-2' }} DH</b>
+      </div>
+    }
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Mes demandes</h2>
+      <table>
+        <thead><tr><th>Référence</th><th>Dépôt</th><th>Canal</th><th class="r">Montant</th><th class="r">Durée</th><th>Statut</th></tr></thead>
+        <tbody>
+          @for (r of requests(); track r.reference) {
+            <tr>
+              <td class="mono">{{ r.reference }}</td>
+              <td>{{ r.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td>{{ r.channel === 'TELEGRAM' ? 'Telegram' : 'Angular' }}</td>
+              <td class="r">{{ r.amount | number }} DH</td>
+              <td class="r">{{ r.durationMonths }} mois</td>
+              <td><span class="badge {{ r.status }}">{{ STATUS_LABEL[r.status] }}</span>
+                @if (r.reason) { <br><small class="muted">{{ r.reason }}</small> }</td>
+            </tr>
+          } @empty { <tr><td colspan="6" class="muted">Aucune demande pour le moment</td></tr> }
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Demander un crédit</h2>
+      @if (!reviewing()) {
+        <form #f="ngForm" (ngSubmit)="review()">
+          <label>Montant (1 000 à 500 000 DH)
+            <input name="amount" type="number" min="1000" max="500000" step="0.01" required [(ngModel)]="amount">
+          </label>
+          <label>Durée (6 à 84 mois)
+            <input name="duration" type="number" min="6" max="84" step="1" required [(ngModel)]="duration">
+          </label>
+          <button class="primary" [disabled]="f.invalid">Continuer</button>
+        </form>
+      } @else {
+        <dl>
+          <dt>Montant</dt><dd>{{ amount | number }} DH</dd>
+          <dt>Durée</dt><dd>{{ duration }} mois</dd>
+        </dl>
+        <div class="actions">
+          <button class="primary" [disabled]="sending()" (click)="confirm()">Confirmer le dépôt</button>
+          <button class="ghost" [disabled]="sending()" (click)="reviewing.set(false)">Modifier</button>
+        </div>
+      }
+    </section>
+  </div>
+}
+
+@if (tab() === 'notifications') {
+  <section class="card">
+    <h2>Notifications</h2>
+    <table>
+      <tbody>
+        @for (n of notifications(); track n.eventId) {
+          <tr><td class="muted">{{ n.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td><td>{{ n.message }}</td></tr>
+        } @empty { <tr><td class="muted">Aucune notification</td></tr> }
+      </tbody>
+    </table>
+  </section>
+}
+
+@if (tab() === 'telegram') {
+  <section class="card">
+    <h2>Chatbot Telegram</h2>
+    @if (link()?.linked) {
+      <p>Votre compte Telegram est associé depuis le {{ link()!.linkedAt | date: 'dd/MM/yyyy HH:mm' }}. Envoyez <b>/credit</b> au chatbot pour déposer une demande.</p>
+      <button class="ghost danger" (click)="unlink()">Dissocier</button>
+    } @else if (linkCode(); as c) {
+      <p>Envoyez cette commande au chatbot avant {{ c.expiresAt | date: 'HH:mm' }} :</p>
+      <p class="code">/start {{ c.code }}</p>
+      @if (c.botUsername) {
+        <p><a [href]="'https://t.me/' + c.botUsername + '?start=' + c.code" target="_blank" rel="noopener">Ouvrir le chatbot dans Telegram</a></p>
+      }
+    } @else {
+      <p>Associez votre compte Telegram pour déposer une demande depuis le chatbot.</p>
+      <button class="primary" (click)="newCode()">Obtenir un code</button>
+    }
+  </section>
+}

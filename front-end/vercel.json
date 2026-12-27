@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "angular",
+  "buildCommand": "cp config.vercel.json public/config.json && ng build",
+  "outputDirectory": "dist/ebank-front/browser",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://ebank.wittyhill-99bde9f8.belgiumcentral.azurecontainerapps.io/:path*" }
+  ]
+}

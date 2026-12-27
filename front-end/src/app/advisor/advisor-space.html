@@ -1,0 +1,93 @@
+<nav>
+  <button [class.on]="tab() === 'dashboard'" (click)="show('dashboard')">Tableau de bord</button>
+  <button [class.on]="tab() === 'audit'" (click)="show('audit')">Journal d'audit</button>
+</nav>
+
+@if (flash(); as f) { <div class="flash" role="status" [class.err]="!f.ok">{{ f.text }}</div> }
+
+@if (tab() === 'dashboard') {
+  <section class="card filters">
+    <label>Déposées du <input type="date" [(ngModel)]="from" (ngModelChange)="refresh()"></label>
+    <label>au <input type="date" [(ngModel)]="to" (ngModelChange)="refresh()"></label>
+    <button class="ghost" (click)="clearPeriod()">Toutes les dates</button>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi"><span>En attente</span><b>{{ stats()?.pending ?? '-' }}</b></div>
+    <div class="kpi"><span>Acceptées</span><b>{{ stats()?.accepted ?? '-' }}</b></div>
+    <div class="kpi"><span>Refusées</span><b>{{ stats()?.refused ?? '-' }}</b></div>
+    <div class="kpi"><span>Délai moyen de décision</span><b>{{ delay(stats()?.averageDecisionSeconds) }}</b></div>
+  </section>
+
+  <div [class.grid]="selected()">
+    <section class="card">
+      <h2>Demandes</h2>
+      <table>
+        <thead><tr><th>Référence</th><th>Client</th><th>Dépôt</th><th>Canal</th><th class="r">Montant</th><th class="r">Durée</th><th>Statut</th><th></th></tr></thead>
+        <tbody>
+          @for (r of requests(); track r.reference) {
+            <tr>
+              <td class="mono"><button class="link" title="Voir l'historique" (click)="openAudit(r.reference)">{{ r.reference }}</button></td>
+              <td>{{ r.clientName }}</td>
+              <td>{{ r.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td>{{ r.channel === 'TELEGRAM' ? 'Telegram' : 'Angular' }}</td>
+              <td class="r">{{ r.amount | number }} DH</td>
+              <td class="r">{{ r.durationMonths }} mois</td>
+              <td><span class="badge {{ r.status }}">{{ STATUS_LABEL[r.status] }}</span>
+                @if (r.reason) { <br><small class="muted">{{ r.reason }}</small> }</td>
+              <td>@if (r.status === 'EN_ATTENTE') { <button class="link" (click)="select(r)">Traiter</button> }</td>
+            </tr>
+          } @empty { <tr><td colspan="8" class="muted">Aucune demande sur cette période</td></tr> }
+        </tbody>
+      </table>
+    </section>
+
+    @if (selected(); as s) {
+      <section class="card">
+        <h2>Décision</h2>
+        <dl>
+          <dt>Référence</dt><dd class="mono">{{ s.reference }}</dd>
+          <dt>Client</dt><dd>{{ s.clientName }}</dd>
+          <dt>Montant</dt><dd>{{ s.amount | number }} DH sur {{ s.durationMonths }} mois</dd>
+        </dl>
+        <label>Motif (obligatoire) <textarea name="reason" rows="3" maxlength="500" [(ngModel)]="reason"></textarea></label>
+        <div class="actions">
+          <button class="primary" [disabled]="!reason.trim()" (click)="decide(true)">Accepter</button>
+          <button class="danger" [disabled]="!reason.trim()" (click)="decide(false)">Refuser</button>
+          <button class="ghost" (click)="selected.set(null)">Fermer</button>
+        </div>
+      </section>
+    }
+  </div>
+}
+
+@if (tab() === 'audit') {
+  <section class="card">
+    <h2>Historique d'une demande</h2>
+    <form class="filters" (ngSubmit)="searchAudit()">
+      <label class="wide">Référence <input name="ref" required [(ngModel)]="auditReference" placeholder="CR-20261222-..."></label>
+      <button class="primary" [disabled]="!auditReference.trim()">Rechercher</button>
+    </form>
+  </section>
+  @if (history(); as h) {
+    <section class="card">
+      <table>
+        <thead><tr><th>Date</th><th>Événement</th><th>Acteur</th><th>Canal</th><th class="r">Montant</th><th class="r">Durée</th><th>Statut</th><th>Motif</th></tr></thead>
+        <tbody>
+          @for (e of h; track e.eventId) {
+            <tr>
+              <td>{{ e.occurredAt | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+              <td>{{ e.type === 'CREDIT_REQUEST_CREATED' ? 'Dépôt' : 'Décision' }}</td>
+              <td>{{ e.actor }}</td>
+              <td>{{ e.channel === 'TELEGRAM' ? 'Telegram' : 'Angular' }}</td>
+              <td class="r">{{ e.amount | number }} DH</td>
+              <td class="r">{{ e.durationMonths }} mois</td>
+              <td><span class="badge {{ e.status }}">{{ STATUS_LABEL[e.status] }}</span></td>
+              <td>{{ e.reason }}</td>
+            </tr>
+          } @empty { <tr><td colspan="8" class="muted">Aucun événement pour cette référence</td></tr> }
+        </tbody>
+      </table>
+    </section>
+  }
+}
