@@ -2,21 +2,28 @@ import { Component } from '@angular/core';
 import { auth } from './core/auth';
 import { ClientSpace } from './client/client-space';
 import { AdvisorSpace } from './advisor/advisor-space';
+import { Home } from './signup/home';
+import { Signup } from './signup/signup';
 
 @Component({
   selector: 'app-root',
-  imports: [ClientSpace, AdvisorSpace],
+  imports: [ClientSpace, AdvisorSpace, Home, Signup],
   template: `
     <header>
       <div class="in">
         <img src="logo.svg" alt="" width="34" height="34">
         <strong>E-Bank</strong>
-        <span class="who"><b>{{ auth.name }}</b><small>{{ advisor ? 'Conseiller' : 'Client' }}</small></span>
-        <button (click)="auth.logout()">Déconnexion</button>
+        @if (auth.connected) {
+          <span class="who"><b>{{ auth.name }}</b><small>{{ advisor ? 'Conseiller' : 'Client' }}</small></span>
+          <button (click)="auth.logout()">Déconnexion</button>
+        }
       </div>
     </header>
     <main>
-      @if (advisor) { <app-advisor-space /> } @else { <app-client-space /> }
+      @if (signup) { <app-signup /> }
+      @else if (!auth.connected) { <app-home /> }
+      @else if (advisor) { <app-advisor-space /> }
+      @else { <app-client-space /> }
     </main>
   `,
   styles: `
@@ -35,5 +42,6 @@ import { AdvisorSpace } from './advisor/advisor-space';
 })
 export class App {
   auth = auth;
+  signup = location.pathname === '/inscription';
   advisor = auth.hasRole('CONSEILLER');
 }
