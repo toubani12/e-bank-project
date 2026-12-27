@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: ${AUDIT_DB_URL:jdbc:postgresql://localhost:5434/audit_db}
+    username: ${DB_USER:ebank}
+    password: ${DB_PASSWORD:ebank}
+  kafka:
+    consumer:
+      group-id: audit-service
+      # premier demarrage : lire le topic depuis le debut
+      auto-offset-reset: earliest

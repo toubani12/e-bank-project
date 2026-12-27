@@ -1,0 +1,46 @@
+# Configuration commune a tous les services (servie par config-service)
+global:
+  params:
+    p1: 333
+    p2: 3333
+
+# Regles de credit : controlees par credit-service, affichees par le bot pour guider la saisie
+credit:
+  topic: credit-events
+  min-amount: 1000
+  max-amount: 500000
+  min-duration: 6
+  max-duration: 84
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  mvc:
+    problemdetails:
+      enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_SERVERS:localhost:9094}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_URL:http://localhost:8190}/realms/ebank-realm
+          # en ligne, les cles sont lues sur l'adresse interne de Keycloak
+          jwk-set-uri: ${KEYCLOAK_INTERNAL_URL:http://localhost:8190}/realms/ebank-realm/protocol/openid-connect/certs
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:9061/eureka}
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 15
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
