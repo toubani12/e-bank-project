@@ -1,0 +1,49 @@
+server:
+  port: 9080
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    loadbalancer:
+      cache:
+        # un service redemarre est retrouve en quelques secondes
+        ttl: 2s
+    gateway:
+      server:
+        webflux:
+          # /mcp n'est pas route : seul le bot l'appelle, sur le reseau interne
+          routes:
+            # connexion Keycloak pour la version en ligne ; la console d'administration n'est pas exposee
+            - id: keycloak
+              uri: ${KEYCLOAK_INTERNAL_URL:http://localhost:8190}
+              predicates:
+                - Path=/realms/ebank-realm/**,/resources/**
+            - id: customer-service
+              uri: lb://CUSTOMER-SERVICE
+              predicates:
+                - Path=/customers/**
+            - id: account-service
+              uri: lb://ACCOUNT-SERVICE
+              predicates:
+                - Path=/accounts/**
+            - id: credit-service
+              uri: lb://CREDIT-SERVICE
+              predicates:
+                - Path=/credit-requests/**,/telegram-link/**
+            - id: notification-service
+              uri: lb://NOTIFICATION-SERVICE
+              predicates:
+                - Path=/notifications/**
+            - id: audit-service
+              uri: lb://AUDIT-SERVICE
+              predicates:
+                - Path=/audit/**
+
+eureka:
+  client:
+    registry-fetch-interval-seconds: 5
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:9061/eureka}
+  instance:
+    prefer-ip-address: true
