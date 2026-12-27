@@ -10,7 +10,7 @@ Le projet suit un dossier depuis sa confirmation jusqu’à la restitution d’u
 
 | Étape | Fonctionnalités | Résultat observable |
 | --- | --- | --- |
-| 1 | [Inscription](features/inscription.md), [connexion](features/connexion.md) et [comptes](features/comptes.md) | L’utilisateur retrouve son espace selon son rôle |
+| 1 | [Connexion](features/connexion.md) et [comptes](features/comptes.md) | L’utilisateur retrouve son espace selon son rôle |
 | 2 | [Formulaire Angular](features/credit.md) ou [association](features/association.md) et [bot Telegram](features/bot.md) | La demande confirmée reçoit une référence |
 | 3 | [Tableau de bord](features/tableau-de-bord.md) et [décision](features/decision.md) | Le traitement fixe un statut final, un motif et un délai |
 | 4 | [Diffusion Kafka](features/kafka.md) | Deux groupes lisent les mêmes événements à leur rythme |
@@ -26,15 +26,15 @@ Le projet suit un dossier depuis sa confirmation jusqu’à la restitution d’u
 | [discovery-service](../discovery-service) | 9061 | Registre Eureka |
 | [config-service](../config-service) | 9088 | Spring Cloud Config lit [config-repo](../config-repo) |
 | [gateway-service](../gateway-service) | 9080 | Routage HTTP par nom Eureka |
-| [customer-service](../customer-service) | 9081 | Inscription et profils clients dans `customer_db` |
-| [account-service](../account-service) | 9082 | Comptes dans `account_db`, lecture des profils par OpenFeign |
+| [customer-service](../customer-service) | 9081 | Profils clients dans H2 |
+| [account-service](../account-service) | 9082 | Comptes dans H2, lecture des profils par OpenFeign |
 | [credit-service](../credit-service) | 9083 | REST, serveur MCP, demandes, associations et outbox dans `credit_db` |
 | [notification-service](../notification-service) | 9084 | Messages par client dans `notification_db` |
 | [audit-service](../audit-service) | 9085 | Historique par référence dans `audit_db` |
 | [telegram-bot-service](../telegram-bot-service) | 9086 | Dialogue en mémoire et client MCP |
 | [ebank-common](../ebank-common) | — | Bibliothèque partagée pour les JWT, le topic et le contrat événementiel |
 
-[Compose](../docker-compose.yml) expose PostgreSQL sur 5434, Kafka sur 9094 et Keycloak sur 8190. Les bases des services et celle de Keycloak sont créées par [init.sql](../docker/postgres/init.sql).
+[Compose](../docker-compose.yml) expose PostgreSQL sur 5434, Kafka sur 9094 et Keycloak sur 8190. Les bases métier sont créées par [init.sql](../docker/postgres/init.sql).
 
 ## Choix de conception et limites
 
@@ -44,7 +44,7 @@ Le projet suit un dossier depuis sa confirmation jusqu’à la restitution d’u
 
 **Cohérence différée.** L’écriture locale de l’événement évite de dépendre de Kafka pendant la transaction métier. Une interruption entre l’envoi et le marquage peut produire un doublon. Chaque consommateur déduplique par identifiant. Une panne prolongée peut retarder tout le lot en attente. Voir les [séquences](diagrams/README.md) et le [test de reprise](tests.md).
 
-**Portée de l’audit.** Le journal retrace les changements de crédit publiés. Les brouillons, connexions et lectures ne produisent pas ces événements. En ligne, il est gardé dans la base externe. Il resterait à définir une politique de rétention et des sauvegardes.
+**Portée de l’audit.** Le journal retrace les changements de crédit publiés. Les brouillons, connexions et lectures ne produisent pas ces événements. Le stockage de démonstration Azure est éphémère. Pour conserver un historique durable, il faudrait définir une politique de rétention, des sauvegardes et des contrôles d’accès adaptés.
 
 ## Origine des modules
 

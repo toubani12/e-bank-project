@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { AuditEntry, BankAccount, CreditRequest, CreditStats, LinkCode, LinkStatus, Notification, StartedSignup } from './models';
+import { AuditEntry, BankAccount, CreditRequest, CreditStats, LinkCode, LinkStatus, Notification } from './models';
 
 export type Period = { from?: string; to?: string };
 
@@ -8,15 +8,6 @@ export type Period = { from?: string; to?: string };
 @Injectable({ providedIn: 'root' })
 export class EbankApi {
   private http = inject(HttpClient);
-
-  // inscription, sans connexion
-  startSignup(firstName: string, lastName: string, phone: string) {
-    return this.http.post<StartedSignup>('/api/signup', { firstName, lastName, phone });
-  }
-  verifySignup(signupId: string, otp: string) { return this.http.post<void>('/api/signup/verify', { signupId, otp }); }
-  completeSignup(signupId: string, password: string) {
-    return this.http.post<void>('/api/signup/complete', { signupId, password });
-  }
 
   // client
   accounts() { return this.http.get<BankAccount[]>('/api/accounts/me'); }

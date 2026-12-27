@@ -17,12 +17,6 @@
 | 2:27 | Rejouer l’événement de décision | Toujours une seule notification |
 | 2:47 | Ouvrir le journal d’audit de B | Le dépôt puis la décision |
 
-## Inscrire deux clients
-
-1. Avec deux comptes Telegram, suivre l’[inscription](features/inscription.md) pour deux numéros. Deux comptes à 0 DH apparaissent pour chacun.
-2. Déposer une demande dans Angular et une autre avec `/credit` pour chaque client. Chacun voit ses deux demandes, et reçoit un 403 sur celles de l’autre.
-3. Recommencer avec un numéro déjà inscrit : la page affiche la même réponse et le bot annonce le compte existant sans envoyer de code.
-
 ## Arrêter et reprendre les notifications
 
 ```bash
@@ -48,4 +42,4 @@ Les routes et les rôles sont décrits dans l’[API](api.md).
 
 ## Tests automatiques
 
-`mvn test` couvre les limites de saisie, la propriété du dossier, la décision définitive, l’association à usage unique, le délai moyen, les doublons et le dialogue Telegram. Pour l’inscription : expiration, code faux, cinq essais simultanés ou non, réutilisation, renvois, contact d’un tiers, autre numéro, compte existant, reprise après une panne et accès aux routes internes. `cd front-end && npm ci && npm run build` vérifie le front.
+`mvn test` couvre les limites de saisie, la propriété du dossier, la décision définitive, l’association à usage unique, le délai moyen, les doublons et le dialogue Telegram. `cd front-end && npm ci && npm run build` vérifie le front.

@@ -13,10 +13,6 @@ credit:
   max-duration: 84
 
 spring:
-  datasource:
-    hikari:
-      # a reduire si la base externe limite le nombre de connexions
-      maximum-pool-size: ${DB_POOL_SIZE:10}
   jpa:
     hibernate:
       ddl-auto: update
@@ -42,10 +38,6 @@ eureka:
     prefer-ip-address: true
     lease-renewal-interval-in-seconds: 5
     lease-expiration-duration-in-seconds: 15
-
-# Jeton des appels entre services (/internal, /mcp) ; chaque service declare son client
-keycloak:
-  token-uri: ${KEYCLOAK_INTERNAL_URL:http://localhost:8190}/realms/ebank-realm/protocol/openid-connect/token
 
 management:
   endpoints:

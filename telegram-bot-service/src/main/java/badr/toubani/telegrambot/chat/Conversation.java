@@ -158,8 +158,7 @@ public class Conversation {
         } catch (CreditGateway.RejectedException e) {
             out.send(user, e.getMessage());
         } catch (RuntimeException e) {
-            // le message peut contenir l'URL de Telegram, donc le jeton du bot
-            log.error("Appel MCP impossible ({})", e.getClass().getSimpleName());
+            log.error("Appel MCP impossible : {}", e.toString());
             out.send(user, (UNAVAILABLE + advice).strip());
             return false;
         }

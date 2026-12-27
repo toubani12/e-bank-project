@@ -10,7 +10,7 @@ Dans **Mes crédits**, repérer les soldes en haut de l’écran. **Compte coura
 
 ## Fonctionnement
 
-`GET /accounts/me` transmet le jeton par OpenFeign à `GET /customers/me`. Le profil est recherché par nom de connexion, puis le service comptes sélectionne les lignes de ce client par `customerId`. Les deux applications utilisent des bases PostgreSQL distinctes. Un client [inscrit](inscription.md) reçoit un compte courant et un compte épargne à 0 DH.
+`GET /accounts/me` transmet le jeton par OpenFeign à `GET /customers/me`. Le profil est recherché par nom de connexion, puis le service comptes sélectionne les lignes de ce client par `customerId`. Les deux applications utilisent des bases H2 distinctes.
 
 Pour le conseiller, les routes de liste et de détail des comptes enrichissent les résultats avec la fiche client.
 

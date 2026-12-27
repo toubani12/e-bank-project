@@ -4,7 +4,7 @@
 
 Un client dépose sa demande dans **Angular** ou sur **Telegram**, un conseiller décide, le client est notifié.
 
-[Application](https://e-bank.phisitronics.tech) · [Bot Telegram](https://t.me/EBank_SDIA_2026_bot) · [Vidéo](doc/video/demonstration.mp4) · [Rapport technique](doc/README.md)
+[Application](https://ebank-toubani.vercel.app) · [Bot Telegram](https://t.me/EBank_SDIA_2026_bot) · [Vidéo](doc/video/demonstration.mp4) · [Rapport technique](doc/README.md)
 
 [![Tableau de bord du conseiller](doc/screens/08-tableau-de-bord.png)](doc/video/demonstration.mp4)
 
@@ -32,8 +32,6 @@ Telegram, IntelliJ, diagnostic et arrêt : [guide d’installation](doc/installa
 | `conseiller1` | Salma Bennani | Conseiller |
 
 Mot de passe en local : `1234`.
-
-Nouveau client : [inscription par téléphone et code Telegram](doc/features/inscription.md).
 
 ## Kafka
 

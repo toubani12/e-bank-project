@@ -1,7 +1,8 @@
-package badr.toubani.common.security;
+package badr.toubani.telegrambot.mcp;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
+import org.springframework.stereotype.Component;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.web.client.RestClient;
 
@@ -9,8 +10,9 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
-/** Jeton Keycloak du compte de service (client credentials), garde jusqu'a son expiration. A importer avec @Import. */
-public class ServiceTokenProvider {
+/** Jeton Keycloak du compte de service telegram-bot (client credentials), garde jusqu'a son expiration. */
+@Component
+public class BotTokenProvider {
 
     private final RestClient http = RestClient.create();
     private final String tokenUri;
@@ -19,7 +21,7 @@ public class ServiceTokenProvider {
     private String token;
     private Instant expiresAt = Instant.MIN;
 
-    public ServiceTokenProvider(@Value("${keycloak.token-uri}") String tokenUri,
+    public BotTokenProvider(@Value("${keycloak.token-uri}") String tokenUri,
                             @Value("${keycloak.client-id}") String clientId,
                             @Value("${keycloak.client-secret}") String clientSecret) {
         this.tokenUri = tokenUri;

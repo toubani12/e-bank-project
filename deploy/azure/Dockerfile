@@ -21,14 +21,8 @@ CMD ["bash", "run-services.sh"]
 FROM quay.io/keycloak/keycloak:26.8.1 AS keycloak
 COPY keycloak/ebank-realm-realm.json /opt/keycloak/data/import/
 COPY keycloak/themes/ebank /opt/keycloak/themes/ebank
-COPY deploy/azure/start-keycloak.sh /opt/keycloak/bin/
-RUN /opt/keycloak/bin/kc.sh build --db=postgres
-# seule la gateway, dans la meme replique, transmet les en-tetes du proxy
-ENV KC_PROXY_HEADERS=xforwarded KC_PROXY_TRUSTED_ADDRESSES=127.0.0.1,::1
-# un echec de connexion serait journalise avec l'identifiant, donc le numero de telephone
-ENV KC_LOG_LEVEL=info,org.keycloak.events:error
-ENTRYPOINT ["bash", "/opt/keycloak/bin/start-keycloak.sh"]
+RUN /opt/keycloak/bin/kc.sh build --db=dev-file
+CMD ["start", "--optimized", "--import-realm"]
 
-# Ancienne base sans volume : gardee le temps que l'application Azure passe a la base externe
 FROM postgres:16-alpine AS postgres
 COPY docker/postgres/init.sql /docker-entrypoint-initdb.d/

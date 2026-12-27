@@ -8,8 +8,6 @@ Dans l’onglet **Telegram**, choisir **Obtenir un code**. Envoyer `/start CODE`
 
 ![Code à usage unique](../../doc/screens/04-code-telegram.png)
 
-Un client [inscrit par téléphone](inscription.md) est déjà associé.
-
 ## Fonctionnement
 
 `POST /telegram-link/code` remplace le précédent code du client. Sa durée de vie est de dix minutes. L’outil `linkTelegramAccount` normalise la saisie, vérifie l’expiration, consomme le code puis associe le compte à l’identifiant Telegram. L’outil `getLinkedCustomer` résout ensuite le nom du client.

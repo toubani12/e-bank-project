@@ -16,9 +16,6 @@ run() {
 
 if [ -n "$1" ]; then run "$1"; exit; fi
 
-docker compose up -d --wait postgres
-# un volume cree avant l'ajout d'une base ne rejoue pas init.sql
-docker compose exec -T postgres psql -q -U ebank -d postgres < docker/postgres/init.sql
 docker compose up -d --wait
 [ -f telegram-bot-service/target/telegram-bot-service-1.0.0.jar ] || mvn -q package
 for s in discovery config customer account credit notification audit telegram-bot gateway; do run "$s-service"; done

@@ -1,9 +1,6 @@
 package badr.toubani.telegrambot.telegram;
 
 import badr.toubani.telegrambot.chat.Conversation;
-import badr.toubani.telegrambot.chat.SignupDialog;
-import badr.toubani.telegrambot.telegram.TelegramApi.CallbackQuery;
-import badr.toubani.telegrambot.telegram.TelegramApi.Message;
 import badr.toubani.telegrambot.telegram.TelegramApi.Update;
 import jakarta.annotation.PreDestroy;
 import org.slf4j.Logger;
@@ -21,15 +18,12 @@ public class TelegramPoller {
 
     private final TelegramApi api;
     private final Conversation conversation;
-    private final SignupDialog signup;
     private final boolean enabled;
     private volatile boolean running;
 
-    public TelegramPoller(TelegramApi api, Conversation conversation, SignupDialog signup,
-                          @Value("${telegram.bot-token}") String token) {
+    public TelegramPoller(TelegramApi api, Conversation conversation, @Value("${telegram.bot-token}") String token) {
         this.api = api;
         this.conversation = conversation;
-        this.signup = signup;
         this.enabled = !token.isBlank();
     }
 
@@ -69,28 +63,13 @@ public class TelegramPoller {
         try {
             if (update.callbackQuery() != null) {
                 api.acknowledge(update.callbackQuery());
-                onButton(update.callbackQuery());
-            } else if (update.message() != null && "private".equals(update.message().chat().type())) {
-                onMessage(update.message());
+                conversation.onButton(update.callbackQuery().from().id(), update.callbackQuery().data());
+            } else if (update.message() != null && update.message().text() != null
+                    && "private".equals(update.message().chat().type())) {
+                conversation.onText(update.message().from().id(), update.message().text());
             }
         } catch (RuntimeException e) {
             log.error("Message {} non traite ({})", update.id(), e.getClass().getSimpleName());
-        }
-    }
-
-    private void onButton(CallbackQuery query) {
-        if (SignupDialog.RESEND.equals(query.data())) signup.onResend(query.from().id());
-        else conversation.onButton(query.from().id(), query.data());
-    }
-
-    private void onMessage(Message message) {
-        long user = message.from().id();
-        if (message.contact() != null) {
-            signup.onContact(user, message.contact().userId(), message.contact().phoneNumber());
-        } else if (message.text() != null && SignupDialog.isSignupLink(message.text())) {
-            signup.onLink(user, message.text());
-        } else if (message.text() != null) {
-            conversation.onText(user, message.text());
         }
     }
 

@@ -22,10 +22,7 @@
             ]
           },
           "configurations": {
-            "production": {
-              "outputHashing": "all",
-              "optimization": { "scripts": true, "fonts": true, "styles": { "minify": true, "inlineCritical": false } }
-            },
+            "production": { "outputHashing": "all" },
             "development": { "optimization": false, "extractLicenses": false, "sourceMap": true }
           },
           "defaultConfiguration": "production"

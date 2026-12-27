@@ -12,7 +12,7 @@ spring:
     gateway:
       server:
         webflux:
-          # /mcp et /internal ne sont pas routes : seuls les services les appellent, sur le reseau interne
+          # /mcp n'est pas route : seul le bot l'appelle, sur le reseau interne
           routes:
             # connexion Keycloak pour la version en ligne ; la console d'administration n'est pas exposee
             - id: keycloak
@@ -22,7 +22,7 @@ spring:
             - id: customer-service
               uri: lb://CUSTOMER-SERVICE
               predicates:
-                - Path=/customers/**,/signup/**
+                - Path=/customers/**
             - id: account-service
               uri: lb://ACCOUNT-SERVICE
               predicates:

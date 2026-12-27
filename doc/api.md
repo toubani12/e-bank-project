@@ -6,9 +6,6 @@ Les chemins du tableau sont relatifs à `http://localhost:9080`. Angular leur aj
 
 | Méthode et chemin | Rôle | Résultat |
 | --- | --- | --- |
-| `POST /signup` | Public | Début d’[inscription](features/inscription.md) : `signupId` et lien Telegram, HTTP 201 |
-| `POST /signup/verify` | Public, avec `signupId` | Vérifie le code reçu, HTTP 204 |
-| `POST /signup/complete` | Public, avec `signupId` | Mot de passe et création du compte, HTTP 204 |
 | `GET /customers/me` | CLIENT | Profil correspondant au nom de connexion |
 | `GET /accounts/me` | CLIENT | Comptes du profil |
 | `GET /customers`, `GET /customers/{id}` | CONSEILLER | Liste ou fiche client |
@@ -52,16 +49,13 @@ Pour un refus, passer `accepted` à `false` et fournir le motif. La liste et les
 
 | HTTP | Situation à vérifier |
 | --- | --- |
-| 400 | Montant, durée, motif, numéro ou code invalide |
+| 400 | Montant, durée ou motif invalide |
 | 401 | Jeton absent ou non accepté |
 | 403 | Rôle insuffisant ou dossier d’un autre client |
 | 404 | Référence inconnue sur la route de détail ou de décision |
-| 409 | Décision déjà enregistrée ou compte déjà créé |
-| 429 | Trop d’inscriptions dans la même minute |
-| 503 | Profil inaccessible, ou création de compte interrompue à réessayer |
+| 409 | Décision déjà enregistrée |
+| 503 | Profil inaccessible lors de la lecture des comptes personnels |
 
 ## Outils internes
 
 Le bot utilise son compte de service `telegram-bot` avec le rôle `TELEGRAM_BOT`. Le serveur MCP de crédit écoute sur `/mcp` sans route dans la passerelle. Les [trois outils](../credit-service/src/main/java/badr/toubani/creditservice/mcp/CreditTools.java) renvoient soit un nom (`linkTelegramAccount`, `getLinkedCustomer`), soit une référence et un statut (`submitCreditRequest`). Voir la [séquence Telegram](diagrams/README.md).
-
-Les chemins `/internal/**` exigent un jeton de service avec le rôle `SERVICE_INTERNE` et ne sont pas routés : étapes Telegram de l’inscription dans customer-service, ouverture des comptes dans account-service, association dans credit-service.

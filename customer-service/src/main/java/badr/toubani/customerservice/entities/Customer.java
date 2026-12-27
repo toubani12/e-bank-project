@@ -1,6 +1,5 @@
 package badr.toubani.customerservice.entities;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -18,11 +17,4 @@ public class Customer {
     private String firstName;
     private String lastName;
     private String email;
-    /** format E.164, absent pour les comptes de demonstration */
-    @Column(unique = true)
-    @ToString.Exclude
-    private String phone;
-    /** faux tant que l'inscription n'est pas allee au bout */
-    @JsonIgnore
-    private boolean active;
 }

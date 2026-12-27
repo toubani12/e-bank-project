@@ -1,6 +1,5 @@
 package badr.toubani.telegrambot.mcp;
 
-import badr.toubani.common.security.ServiceTokenProvider;
 import badr.toubani.telegrambot.chat.CreditGateway;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -22,11 +21,11 @@ public class McpCreditGateway implements CreditGateway {
 
     private static final Logger log = LoggerFactory.getLogger(McpCreditGateway.class);
 
-    private final ServiceTokenProvider tokens;
+    private final BotTokenProvider tokens;
     private final ObjectMapper json;
     private final String url;
 
-    public McpCreditGateway(ServiceTokenProvider tokens, ObjectMapper json,
+    public McpCreditGateway(BotTokenProvider tokens, ObjectMapper json,
                             @Value("${mcp.credit-service-url}") String url) {
         this.tokens = tokens;
         this.json = json;
