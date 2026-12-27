@@ -5,7 +5,8 @@ telegram:
 mcp:
   credit-service-url: ${CREDIT_SERVICE_URL:http://localhost:9083}
 
+customer-service-url: ${CUSTOMER_SERVICE_URL:http://localhost:9081}
+
 keycloak:
-  token-uri: ${KEYCLOAK_INTERNAL_URL:http://localhost:8190}/realms/ebank-realm/protocol/openid-connect/token
   client-id: telegram-bot
   client-secret: ${TELEGRAM_BOT_CLIENT_SECRET:telegram-bot-dev-secret}
