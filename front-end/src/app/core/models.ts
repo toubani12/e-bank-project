@@ -15,6 +15,7 @@ export interface AuditEntry {
 export interface BankAccount { accountId: string; balance: number; currency: string; type: 'CURRENT_ACCOUNT' | 'SAVING_ACCOUNT'; }
 export interface LinkStatus { linked: boolean; linkedAt: string | null; }
 export interface LinkCode { code: string; expiresAt: string; botUsername: string; }
+export interface StartedSignup { signupId: string; telegramUrl: string; expiresAt: string; }
 
 export const STATUS_LABEL: Record<CreditStatus, string> = { EN_ATTENTE: 'En attente', ACCEPTEE: 'Acceptée', REFUSEE: 'Refusée' };
 export const CHANNEL_LABEL: Record<Channel, string> = { ANGULAR: 'Angular', TELEGRAM: 'Telegram' };

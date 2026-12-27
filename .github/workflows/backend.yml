@@ -1,6 +1,6 @@
 name: backend
 
-# Allume ou eteint le backend Azure pour une demonstration. Le redemarrage remet les donnees a zero.
+# Allume ou eteint le backend Azure pour une demonstration. Les donnees restent dans la base externe.
 on:
   workflow_dispatch:
     inputs:
