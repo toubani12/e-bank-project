@@ -25,6 +25,8 @@ COPY deploy/azure/start-keycloak.sh /opt/keycloak/bin/
 RUN /opt/keycloak/bin/kc.sh build --db=postgres
 # seule la gateway, dans la meme replique, transmet les en-tetes du proxy
 ENV KC_PROXY_HEADERS=xforwarded KC_PROXY_TRUSTED_ADDRESSES=127.0.0.1,::1
+# un echec de connexion serait journalise avec l'identifiant, donc le numero de telephone
+ENV KC_LOG_LEVEL=info,org.keycloak.events:error
 ENTRYPOINT ["bash", "/opt/keycloak/bin/start-keycloak.sh"]
 
 # Ancienne base sans volume : gardee le temps que l'application Azure passe a la base externe
