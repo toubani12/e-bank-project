@@ -15,7 +15,9 @@ erDiagram
     CUSTOMER {
         bigint id PK
         string username UK
+        string phone UK
         string email
+        boolean active
     }
     BANK_ACCOUNT {
         string accountId PK
@@ -62,11 +64,12 @@ erDiagram
     }
 ```
 
-**Identités.** `customerId` est l’identifiant numérique du profil H2. `clientId` dans les demandes et les notifications est le sujet Keycloak. La correspondance entre un utilisateur connecté et sa fiche H2 passe par le nom de connexion.
+**Identités.** `customerId` est l’identifiant numérique du profil client. `clientId` dans les demandes et les notifications est le sujet Keycloak. La correspondance entre un utilisateur connecté et sa fiche passe par le nom de connexion.
 
 | Stockage | Entités et contraintes |
 | --- | --- |
-| H2 par service | `Customer.username` unique, `BankAccount.accountId` clé du compte |
+| `customer_db` | `Customer.username` et `Customer.phone` uniques. `Signup` : empreintes du `signupId`, du jeton et du code. `OtpSend` : envois de codes par numéro |
+| `account_db` | `BankAccount.accountId` calculé à partir du client et du type : un compte par type |
 | `credit_db` | Référence unique, montant de précision 12 et échelle 2, identifiant de confirmation Telegram facultatif et unique, JSON de l’outbox limité à 4 000 caractères |
 | `credit_db` | `TelegramLinkCode` indexé par code avec `clientId` unique et `expiresAt`. `TelegramLink` indexé par `telegramUserId` avec `clientId` unique et `linkedAt` |
 | `notification_db` | Une ligne par événement de décision consommé, message limité à 700 caractères |
