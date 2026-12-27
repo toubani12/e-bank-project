@@ -14,7 +14,7 @@ ENVIRONMENT=${ENVIRONMENT:-badhacker-std-env}
 APP=${APP:-ebank}
 FRONT_URL=${FRONT_URL:-https://ebank-toubani.vercel.app}
 GITHUB_USER=${GITHUB_USER:-toubani12}
-IMAGES=${IMAGES:-ghcr.io/toubani12/e-bank}
+IMAGES=${IMAGES:-ghcr.io/toubani12/e-bank-project}
 TAG=${TAG:-latest}
 
 ask() { # ask VAR "question" : lit un secret sans l'afficher, sauf si VAR est deja definie
